@@ -7,6 +7,8 @@ component stays legible in both Light and Dark mode.
 from __future__ import annotations
 
 from decimal import Decimal
+import html
+import re
 from typing import Optional
 
 import pandas as pd
@@ -112,13 +114,23 @@ def render_status_badge(status: str) -> None:
         st.badge(upper or "UNKNOWN", color="blue")
 
 
+def _format_empty_text(text: str) -> str:
+    """Safely convert simple **bold**, `code`, and newlines to HTML."""
+    escaped = html.escape(text)
+    escaped = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", escaped)
+    escaped = re.sub(r"`(.+?)`", r"<code>\1</code>", escaped)
+    return escaped.replace("\n", "<br>")
+
+
 def render_empty_state(title: str, message: str) -> None:
     """Render a friendly, theme-safe empty state card."""
+    safe_title = html.escape(title)
+    safe_message = _format_empty_text(message)
     st.markdown(
         f"""
         <div class="ic-empty">
-            <div class="ic-empty-title">{title}</div>
-            <div class="ic-empty-body">{message}</div>
+            <div class="ic-empty-title">{safe_title}</div>
+            <div class="ic-empty-body">{safe_message}</div>
         </div>
         """,
         unsafe_allow_html=True,

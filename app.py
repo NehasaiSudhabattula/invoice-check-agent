@@ -57,12 +57,6 @@ nav = st.navigation(
 
 with st.sidebar:
     st.markdown("---")
-    st.caption("**Model configured**")
-    st.code(settings.model_name, language=None)
-    if settings.has_api_key:
-        st.caption(":green[●] API key loaded from `.env`")
-    else:
-        st.caption(":orange[●] No API key in `.env` yet")
     st.caption("Switch Light / Dark mode from the app menu (`⋮` → Settings).")
 
 nav.run()
