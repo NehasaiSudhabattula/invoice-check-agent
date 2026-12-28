@@ -1,0 +1,480 @@
+{
+  "run_at": "2026-12-28 18:21:26 UTC",
+  "model_name": "groq:openai/gpt-oss-120b",
+  "total_invoices": 20,
+  "field_accuracy_pct": 100.0,
+  "status_accuracy_pct": 100.0,
+  "decision_accuracy_pct": 100.0,
+  "reasons_exact_count": 20,
+  "per_field_accuracy": {
+    "supplier": 100.0,
+    "invoice_number": 100.0,
+    "po_number": 100.0,
+    "total": 100.0,
+    "items": 100.0
+  },
+  "results": [
+    {
+      "filename": "01_valid_acme_full.pdf",
+      "expected_status": "READY",
+      "actual_status": "READY",
+      "expected_reasons": [],
+      "actual_reasons": [],
+      "status_match": true,
+      "reasons_match": true,
+      "decision_match": true,
+      "fields_matched": 5,
+      "fields_total": 5,
+      "field_details": {
+        "supplier": true,
+        "invoice_number": true,
+        "po_number": true,
+        "total": true,
+        "items": true
+      },
+      "error": null
+    },
+    {
+      "filename": "02_valid_northstar_partial.pdf",
+      "expected_status": "READY",
+      "actual_status": "READY",
+      "expected_reasons": [],
+      "actual_reasons": [],
+      "status_match": true,
+      "reasons_match": true,
+      "decision_match": true,
+      "fields_matched": 5,
+      "fields_total": 5,
+      "field_details": {
+        "supplier": true,
+        "invoice_number": true,
+        "po_number": true,
+        "total": true,
+        "items": true
+      },
+      "error": null
+    },
+    {
+      "filename": "03_valid_greenleaf_exact.pdf",
+      "expected_status": "READY",
+      "actual_status": "READY",
+      "expected_reasons": [],
+      "actual_reasons": [],
+      "status_match": true,
+      "reasons_match": true,
+      "decision_match": true,
+      "fields_matched": 5,
+      "fields_total": 5,
+      "field_details": {
+        "supplier": true,
+        "invoice_number": true,
+        "po_number": true,
+        "total": true,
+        "items": true
+      },
+      "error": null
+    },
+    {
+      "filename": "04_valid_summit_clean.pdf",
+      "expected_status": "READY",
+      "actual_status": "READY",
+      "expected_reasons": [],
+      "actual_reasons": [],
+      "status_match": true,
+      "reasons_match": true,
+      "decision_match": true,
+      "fields_matched": 5,
+      "fields_total": 5,
+      "field_details": {
+        "supplier": true,
+        "invoice_number": true,
+        "po_number": true,
+        "total": true,
+        "items": true
+      },
+      "error": null
+    },
+    {
+      "filename": "05_valid_brightdesk_partial.pdf",
+      "expected_status": "READY",
+      "actual_status": "READY",
+      "expected_reasons": [],
+      "actual_reasons": [],
+      "status_match": true,
+      "reasons_match": true,
+      "decision_match": true,
+      "fields_matched": 5,
+      "fields_total": 5,
+      "field_details": {
+        "supplier": true,
+        "invoice_number": true,
+        "po_number": true,
+        "total": true,
+        "items": true
+      },
+      "error": null
+    },
+    {
+      "filename": "06_valid_metro_clean.pdf",
+      "expected_status": "READY",
+      "actual_status": "READY",
+      "expected_reasons": [],
+      "actual_reasons": [],
+      "status_match": true,
+      "reasons_match": true,
+      "decision_match": true,
+      "fields_matched": 5,
+      "fields_total": 5,
+      "field_details": {
+        "supplier": true,
+        "invoice_number": true,
+        "po_number": true,
+        "total": true,
+        "items": true
+      },
+      "error": null
+    },
+    {
+      "filename": "07_po_not_found.pdf",
+      "expected_status": "HELD",
+      "actual_status": "HELD",
+      "expected_reasons": [
+        "po_not_found"
+      ],
+      "actual_reasons": [
+        "po_not_found"
+      ],
+      "status_match": true,
+      "reasons_match": true,
+      "decision_match": true,
+      "fields_matched": 5,
+      "fields_total": 5,
+      "field_details": {
+        "supplier": true,
+        "invoice_number": true,
+        "po_number": true,
+        "total": true,
+        "items": true
+      },
+      "error": null
+    },
+    {
+      "filename": "08_supplier_mismatch.pdf",
+      "expected_status": "HELD",
+      "actual_status": "HELD",
+      "expected_reasons": [
+        "supplier_mismatch"
+      ],
+      "actual_reasons": [
+        "supplier_mismatch"
+      ],
+      "status_match": true,
+      "reasons_match": true,
+      "decision_match": true,
+      "fields_matched": 5,
+      "fields_total": 5,
+      "field_details": {
+        "supplier": true,
+        "invoice_number": true,
+        "po_number": true,
+        "total": true,
+        "items": true
+      },
+      "error": null
+    },
+    {
+      "filename": "09_price_mismatch_single.pdf",
+      "expected_status": "HELD",
+      "actual_status": "HELD",
+      "expected_reasons": [
+        "price_mismatch"
+      ],
+      "actual_reasons": [
+        "price_mismatch"
+      ],
+      "status_match": true,
+      "reasons_match": true,
+      "decision_match": true,
+      "fields_matched": 5,
+      "fields_total": 5,
+      "field_details": {
+        "supplier": true,
+        "invoice_number": true,
+        "po_number": true,
+        "total": true,
+        "items": true
+      },
+      "error": null
+    },
+    {
+      "filename": "10_price_mismatch_small_diff.pdf",
+      "expected_status": "HELD",
+      "actual_status": "HELD",
+      "expected_reasons": [
+        "price_mismatch"
+      ],
+      "actual_reasons": [
+        "price_mismatch"
+      ],
+      "status_match": true,
+      "reasons_match": true,
+      "decision_match": true,
+      "fields_matched": 5,
+      "fields_total": 5,
+      "field_details": {
+        "supplier": true,
+        "invoice_number": true,
+        "po_number": true,
+        "total": true,
+        "items": true
+      },
+      "error": null
+    },
+    {
+      "filename": "11_qty_exceeds_delivered_single.pdf",
+      "expected_status": "HELD",
+      "actual_status": "HELD",
+      "expected_reasons": [
+        "qty_exceeds_delivered"
+      ],
+      "actual_reasons": [
+        "qty_exceeds_delivered"
+      ],
+      "status_match": true,
+      "reasons_match": true,
+      "decision_match": true,
+      "fields_matched": 5,
+      "fields_total": 5,
+      "field_details": {
+        "supplier": true,
+        "invoice_number": true,
+        "po_number": true,
+        "total": true,
+        "items": true
+      },
+      "error": null
+    },
+    {
+      "filename": "12_cumulative_qty_exceeded.pdf",
+      "expected_status": "HELD",
+      "actual_status": "HELD",
+      "expected_reasons": [
+        "qty_exceeds_delivered"
+      ],
+      "actual_reasons": [
+        "qty_exceeds_delivered"
+      ],
+      "status_match": true,
+      "reasons_match": true,
+      "decision_match": true,
+      "fields_matched": 5,
+      "fields_total": 5,
+      "field_details": {
+        "supplier": true,
+        "invoice_number": true,
+        "po_number": true,
+        "total": true,
+        "items": true
+      },
+      "error": null
+    },
+    {
+      "filename": "13_item_not_on_po.pdf",
+      "expected_status": "HELD",
+      "actual_status": "HELD",
+      "expected_reasons": [
+        "item_not_on_po"
+      ],
+      "actual_reasons": [
+        "item_not_on_po"
+      ],
+      "status_match": true,
+      "reasons_match": true,
+      "decision_match": true,
+      "fields_matched": 5,
+      "fields_total": 5,
+      "field_details": {
+        "supplier": true,
+        "invoice_number": true,
+        "po_number": true,
+        "total": true,
+        "items": true
+      },
+      "error": null
+    },
+    {
+      "filename": "14_wrong_total_overcharged.pdf",
+      "expected_status": "HELD",
+      "actual_status": "HELD",
+      "expected_reasons": [
+        "wrong_total"
+      ],
+      "actual_reasons": [
+        "wrong_total"
+      ],
+      "status_match": true,
+      "reasons_match": true,
+      "decision_match": true,
+      "fields_matched": 5,
+      "fields_total": 5,
+      "field_details": {
+        "supplier": true,
+        "invoice_number": true,
+        "po_number": true,
+        "total": true,
+        "items": true
+      },
+      "error": null
+    },
+    {
+      "filename": "15_wrong_total_penny_off.pdf",
+      "expected_status": "HELD",
+      "actual_status": "HELD",
+      "expected_reasons": [
+        "wrong_total"
+      ],
+      "actual_reasons": [
+        "wrong_total"
+      ],
+      "status_match": true,
+      "reasons_match": true,
+      "decision_match": true,
+      "fields_matched": 5,
+      "fields_total": 5,
+      "field_details": {
+        "supplier": true,
+        "invoice_number": true,
+        "po_number": true,
+        "total": true,
+        "items": true
+      },
+      "error": null
+    },
+    {
+      "filename": "16_duplicate_invoice.pdf",
+      "expected_status": "HELD",
+      "actual_status": "HELD",
+      "expected_reasons": [
+        "duplicate_invoice"
+      ],
+      "actual_reasons": [
+        "duplicate_invoice"
+      ],
+      "status_match": true,
+      "reasons_match": true,
+      "decision_match": true,
+      "fields_matched": 5,
+      "fields_total": 5,
+      "field_details": {
+        "supplier": true,
+        "invoice_number": true,
+        "po_number": true,
+        "total": true,
+        "items": true
+      },
+      "error": null
+    },
+    {
+      "filename": "17_missing_po_number.pdf",
+      "expected_status": "HELD",
+      "actual_status": "HELD",
+      "expected_reasons": [
+        "missing_field"
+      ],
+      "actual_reasons": [
+        "missing_field"
+      ],
+      "status_match": true,
+      "reasons_match": true,
+      "decision_match": true,
+      "fields_matched": 5,
+      "fields_total": 5,
+      "field_details": {
+        "supplier": true,
+        "invoice_number": true,
+        "po_number": true,
+        "total": true,
+        "items": true
+      },
+      "error": null
+    },
+    {
+      "filename": "18_missing_invoice_number.pdf",
+      "expected_status": "HELD",
+      "actual_status": "HELD",
+      "expected_reasons": [
+        "missing_field"
+      ],
+      "actual_reasons": [
+        "missing_field"
+      ],
+      "status_match": true,
+      "reasons_match": true,
+      "decision_match": true,
+      "fields_matched": 5,
+      "fields_total": 5,
+      "field_details": {
+        "supplier": true,
+        "invoice_number": true,
+        "po_number": true,
+        "total": true,
+        "items": true
+      },
+      "error": null
+    },
+    {
+      "filename": "19_multi_issue_price_and_item.pdf",
+      "expected_status": "HELD",
+      "actual_status": "HELD",
+      "expected_reasons": [
+        "price_mismatch",
+        "item_not_on_po"
+      ],
+      "actual_reasons": [
+        "price_mismatch",
+        "item_not_on_po"
+      ],
+      "status_match": true,
+      "reasons_match": true,
+      "decision_match": true,
+      "fields_matched": 5,
+      "fields_total": 5,
+      "field_details": {
+        "supplier": true,
+        "invoice_number": true,
+        "po_number": true,
+        "total": true,
+        "items": true
+      },
+      "error": null
+    },
+    {
+      "filename": "20_multi_issue_supplier_qty_total.pdf",
+      "expected_status": "HELD",
+      "actual_status": "HELD",
+      "expected_reasons": [
+        "supplier_mismatch",
+        "qty_exceeds_delivered",
+        "wrong_total"
+      ],
+      "actual_reasons": [
+        "supplier_mismatch",
+        "qty_exceeds_delivered",
+        "wrong_total"
+      ],
+      "status_match": true,
+      "reasons_match": true,
+      "decision_match": true,
+      "fields_matched": 5,
+      "fields_total": 5,
+      "field_details": {
+        "supplier": true,
+        "invoice_number": true,
+        "po_number": true,
+        "total": true,
+        "items": true
+      },
+      "error": null
+    }
+  ]
+}

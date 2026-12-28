@@ -60,9 +60,9 @@ A simple, student-friendly portfolio project that extracts data from typed PDF i
 - [x] Add smoke tests for UI helpers and verify Streamlit starts cleanly without errors
 - [x] Run `pytest`, update `PLAN.md`, and commit
 
-### Phase 7: Real-Model Eval Script & Documentation — `[pending]`
-- [ ] Create `scripts/run_eval.py` using a fresh temporary SQLite database and fixed invoice order so duplicate and earlier-billing cases are repeatable; save `data/eval_results.json`
-- [ ] Run eval with the real model against `sample_invoices/` and `expected.json` (never invent results)
-- [ ] Write `README.md` (setup, run steps, Mermaid architecture diagram)
-- [ ] Write `LEARN.md` (what each file does, why, and 10 interview questions)
-- [ ] Run full test suite, update `PLAN.md`, commit, and present an honest summary of what works, what is untested, and what is left
+### Phase 7: Real-Model Eval Script & Documentation — `[done]`
+- [x] Create `scripts/run_eval.py` using a fresh temporary SQLite database and fixed invoice order so duplicate and earlier-billing cases are repeatable; save `data/eval_results.json`
+- [x] Run eval with the real model against `sample_invoices/` and `expected.json` (never invent results)
+- [x] Write `README.md` (setup, run steps, Mermaid architecture diagram)
+- [x] Write `LEARN.md` (what each file does, why, and 10 interview questions)
+- [x] Run full test suite, update `PLAN.md`, commit, and present an honest summary of what works, what is untested, and what is left
