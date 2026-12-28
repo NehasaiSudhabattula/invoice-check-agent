@@ -30,11 +30,11 @@ A simple, student-friendly portfolio project that extracts data from typed PDF i
 - [x] Add helper functions to save/load invoices, search history, compute dashboard counts, and record audit logs
 - [x] Add unit tests in `tests/test_db.py`, run `pytest`, update `PLAN.md`, and commit
 
-### Phase 3: 20 Sample PDF Invoices & `expected.json` — `[pending]`
-- [ ] Create `scripts/generate_sample_invoices.py` to generate 20 clean, typed PDF invoices in `sample_invoices/`
-- [ ] Cover every single check: valid invoices, PO not found, supplier mismatch, price mismatch, billed qty > delivered (including cumulative qty from an earlier non-rejected invoice), item not on PO, wrong total, duplicate invoice, unreadable/missing required field, and multi-issue invoices (20 total)
-- [ ] Save ground-truth expected extracted fields and expected check outcomes in `expected.json` (in fixed processing order)
-- [ ] Add unit tests in `tests/test_samples.py` confirming PDFs exist and are readable by `pdfplumber`, run `pytest`, update `PLAN.md`, and commit
+### Phase 3: 20 Sample PDF Invoices & `expected.json` — `[done]`
+- [x] Create `scripts/generate_sample_invoices.py` to generate 20 clean, typed PDF invoices in `sample_invoices/`
+- [x] Cover every single check: valid invoices, PO not found, supplier mismatch, price mismatch, billed qty > delivered (including cumulative qty from an earlier non-rejected invoice), item not on PO, wrong total, duplicate invoice, unreadable/missing required field, and multi-issue invoices (20 total)
+- [x] Save ground-truth expected extracted fields and expected check outcomes in `expected.json` (in fixed processing order)
+- [x] Add unit tests in `tests/test_samples.py` confirming PDFs exist and are readable by `pdfplumber`, run `pytest`, update `PLAN.md`, and commit
 
 ### Phase 4: PDF Reader, LLM Extractor & Rule Checker — `[pending]`
 - [ ] Create `src/pdf_reader.py` (`pdfplumber` text extraction with friendly errors)
