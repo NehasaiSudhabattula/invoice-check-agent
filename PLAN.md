@@ -44,13 +44,13 @@ A simple, student-friendly portfolio project that extracts data from typed PDF i
 - [x] Ask user to add their API key to `.env`, then try the real model on 3 sample invoices to catch extraction problems early
 - [x] Run `pytest`, fix failures, update `PLAN.md`, and commit
 
-### Phase 5: LangGraph Workflow (SQLite Checkpointer & Human Interrupt) — `[pending]`
-- [ ] Create `src/workflow.py` using `StateGraph`, `SqliteSaver`, `interrupt()`, and `Command(resume=...)`
-- [ ] Require a written reason when a human approves a held invoice and log it in `audit_logs`
-- [ ] Log every workflow node and human decision to SQLite `audit_logs`
-- [ ] Keep side effects safe under LangGraph interrupt re-execution
-- [ ] Add unit tests in `tests/test_workflow.py` (pause, inspect interrupt, approve ready, require reason to approve held, reject, persistence across graph instances, never auto-approve)
-- [ ] Run `pytest`, fix failures, update `PLAN.md`, and commit
+### Phase 5: LangGraph Workflow (SQLite Checkpointer & Human Interrupt) — `[done]`
+- [x] Create `src/workflow.py` using `StateGraph`, `SqliteSaver`, `interrupt()`, and `Command(resume=...)`
+- [x] Require a written reason when a human approves a held invoice and log it in `audit_logs`
+- [x] Log every workflow node and human decision to SQLite `audit_logs`
+- [x] Keep side effects safe under LangGraph interrupt re-execution
+- [x] Add unit tests in `tests/test_workflow.py` (pause, inspect interrupt, approve ready, require reason to approve held, reject, persistence across graph instances, never auto-approve)
+- [x] Run `pytest`, fix failures, update `PLAN.md`, and commit
 
 ### Phase 6: Streamlit UI (Custom Light & Dark Theme) — `[pending]`
 - [ ] Create `.streamlit/config.toml` with custom `[theme.light]` and `[theme.dark]` palettes and readable typography
