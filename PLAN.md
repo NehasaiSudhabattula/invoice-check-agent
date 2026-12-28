@@ -22,43 +22,47 @@ A simple, student-friendly portfolio project that extracts data from typed PDF i
 - [x] Create `src/models.py` (Pydantic models for invoices, line items, POs, deliveries, check results using `Decimal`)
 - [x] Add unit tests in `tests/test_models.py`, run `pytest`, update `PLAN.md`, and commit
 
-### Phase 2: Database, Seed Data & Audit Logging — `[pending]`
-- [ ] Create `src/db.py` (SQLite schema for POs, PO items, deliveries, invoices, and audit logs)
-- [ ] Create `src/seed.py` (idempotent seed data with realistic POs and delivery records)
-- [ ] Add helper functions to save/load invoices, search history, compute dashboard counts, and record audit logs
-- [ ] Add unit tests in `tests/test_db.py`, run `pytest`, update `PLAN.md`, and commit
+### Phase 2: Database, Seed Data & Audit Logging — `[done]`
+- [x] Create `src/db.py` (SQLite schema for POs, PO items, deliveries, invoices, invoice items, and audit logs)
+- [x] Create `src/seed.py` (idempotent seed data with realistic POs and delivery records)
+- [x] Include helper to sum quantities already billed on earlier non-rejected invoices for the same PO item
+- [x] Require a written reason when approving a held invoice, and save it in the invoice record and audit log
+- [x] Add helper functions to save/load invoices, search history, compute dashboard counts, and record audit logs
+- [x] Add unit tests in `tests/test_db.py`, run `pytest`, update `PLAN.md`, and commit
 
 ### Phase 3: 20 Sample PDF Invoices & `expected.json` — `[pending]`
 - [ ] Create `scripts/generate_sample_invoices.py` to generate 20 clean, typed PDF invoices in `sample_invoices/`
-- [ ] Cover every single check: valid invoices, PO not found, supplier mismatch, price mismatch, billed qty > delivered, item not on PO, wrong total, duplicate invoice, unreadable/missing required field, and multi-issue invoices
-- [ ] Save ground-truth expected extracted fields and expected check outcomes in `expected.json`
+- [ ] Cover every single check: valid invoices, PO not found, supplier mismatch, price mismatch, billed qty > delivered (including cumulative qty from an earlier non-rejected invoice), item not on PO, wrong total, duplicate invoice, unreadable/missing required field, and multi-issue invoices (20 total)
+- [ ] Save ground-truth expected extracted fields and expected check outcomes in `expected.json` (in fixed processing order)
 - [ ] Add unit tests in `tests/test_samples.py` confirming PDFs exist and are readable by `pdfplumber`, run `pytest`, update `PLAN.md`, and commit
 
 ### Phase 4: PDF Reader, LLM Extractor & Rule Checker — `[pending]`
 - [ ] Create `src/pdf_reader.py` (`pdfplumber` text extraction with friendly errors)
 - [ ] Create `src/extractor.py` (LangChain `init_chat_model` + `with_structured_output`, supporting a fake model for unit tests)
-- [ ] Create `src/checker.py` (pure Python 3-way match using `Decimal` for all 8 hold conditions)
-- [ ] Add unit tests in `tests/test_checker.py` and `tests/test_extractor.py` using a fake model against all 20 scenarios
+- [ ] Create `src/checker.py` (pure Python 3-way match using `Decimal` for all 8 hold conditions, including cumulative billed qty on earlier non-rejected invoices)
+- [ ] Add unit tests in `tests/test_checker.py` and `tests/test_extractor.py` using a fake model against all 20 scenarios and cumulative billing
+- [ ] Ask user to add their API key to `.env`, then try the real model on 3 sample invoices to catch extraction problems early
 - [ ] Run `pytest`, fix failures, update `PLAN.md`, and commit
 
 ### Phase 5: LangGraph Workflow (SQLite Checkpointer & Human Interrupt) — `[pending]`
 - [ ] Create `src/workflow.py` using `StateGraph`, `SqliteSaver`, `interrupt()`, and `Command(resume=...)`
+- [ ] Require a written reason when a human approves a held invoice and log it in `audit_logs`
 - [ ] Log every workflow node and human decision to SQLite `audit_logs`
 - [ ] Keep side effects safe under LangGraph interrupt re-execution
-- [ ] Add unit tests in `tests/test_workflow.py` (pause, inspect interrupt, approve, reject, persistence across graph instances, never auto-approve)
+- [ ] Add unit tests in `tests/test_workflow.py` (pause, inspect interrupt, approve ready, require reason to approve held, reject, persistence across graph instances, never auto-approve)
 - [ ] Run `pytest`, fix failures, update `PLAN.md`, and commit
 
 ### Phase 6: Streamlit UI (Custom Light & Dark Theme) — `[pending]`
 - [ ] Create `.streamlit/config.toml` with custom `[theme.light]` and `[theme.dark]` palettes and readable typography
 - [ ] Create `app.py` using `st.navigation` and `st.Page`
 - [ ] Create `src/ui.py` for shared theme-aware styles, green/red status badges, empty states, and comparison highlights
-- [ ] Create views: `views/dashboard.py`, `views/check_invoice.py`, `views/history.py`, `views/accuracy.py`
+- [ ] Create views: `views/dashboard.py`, `views/check_invoice.py` (with required reason box when approving a held invoice), `views/history.py`, `views/accuracy.py`
 - [ ] Add smoke tests for UI helpers and verify Streamlit starts cleanly without errors
 - [ ] Run `pytest`, update `PLAN.md`, and commit
 
 ### Phase 7: Real-Model Eval Script & Documentation — `[pending]`
-- [ ] Create `scripts/run_eval.py` to evaluate the real LLM against `sample_invoices/` and `expected.json`, saving `data/eval_results.json`
-- [ ] Run eval (only if the user has added their API key to `.env`; otherwise leave honestly unrun and explain how to run it)
+- [ ] Create `scripts/run_eval.py` using a fresh temporary SQLite database and fixed invoice order so duplicate and earlier-billing cases are repeatable; save `data/eval_results.json`
+- [ ] Run eval with the real model against `sample_invoices/` and `expected.json` (never invent results)
 - [ ] Write `README.md` (setup, run steps, Mermaid architecture diagram)
 - [ ] Write `LEARN.md` (what each file does, why, and 10 interview questions)
 - [ ] Run full test suite, update `PLAN.md`, commit, and present an honest summary of what works, what is untested, and what is left
