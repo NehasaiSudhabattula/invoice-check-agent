@@ -59,6 +59,7 @@ def load_settings() -> Settings:
             "openai": "OPENAI_API_KEY",
             "google_genai": "GOOGLE_API_KEY",
             "anthropic": "ANTHROPIC_API_KEY",
+            "groq": "GROQ_API_KEY",
         }
         fallback_var = fallback_map.get(provider)
         if fallback_var:
