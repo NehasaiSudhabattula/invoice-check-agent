@@ -36,13 +36,13 @@ A simple, student-friendly portfolio project that extracts data from typed PDF i
 - [x] Save ground-truth expected extracted fields and expected check outcomes in `expected.json` (in fixed processing order)
 - [x] Add unit tests in `tests/test_samples.py` confirming PDFs exist and are readable by `pdfplumber`, run `pytest`, update `PLAN.md`, and commit
 
-### Phase 4: PDF Reader, LLM Extractor & Rule Checker — `[pending]`
-- [ ] Create `src/pdf_reader.py` (`pdfplumber` text extraction with friendly errors)
-- [ ] Create `src/extractor.py` (LangChain `init_chat_model` + `with_structured_output`, supporting a fake model for unit tests)
-- [ ] Create `src/checker.py` (pure Python 3-way match using `Decimal` for all 8 hold conditions, including cumulative billed qty on earlier non-rejected invoices)
-- [ ] Add unit tests in `tests/test_checker.py` and `tests/test_extractor.py` using a fake model against all 20 scenarios and cumulative billing
+### Phase 4: PDF Reader, LLM Extractor & Rule Checker — `[in_progress]`
+- [x] Create `src/pdf_reader.py` (`pdfplumber` text extraction with friendly errors)
+- [x] Create `src/extractor.py` (LangChain `init_chat_model` + `with_structured_output`, supporting a fake model for unit tests)
+- [x] Create `src/checker.py` (pure Python 3-way match using `Decimal` for all 8 hold conditions, including cumulative billed qty on earlier non-rejected invoices)
+- [x] Add unit tests in `tests/test_checker.py` and `tests/test_extractor.py` using a fake model against all 20 scenarios and cumulative billing
 - [ ] Ask user to add their API key to `.env`, then try the real model on 3 sample invoices to catch extraction problems early
-- [ ] Run `pytest`, fix failures, update `PLAN.md`, and commit
+- [x] Run `pytest`, fix failures, update `PLAN.md`, and commit
 
 ### Phase 5: LangGraph Workflow (SQLite Checkpointer & Human Interrupt) — `[pending]`
 - [ ] Create `src/workflow.py` using `StateGraph`, `SqliteSaver`, `interrupt()`, and `Command(resume=...)`
