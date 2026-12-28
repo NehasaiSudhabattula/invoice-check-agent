@@ -52,13 +52,13 @@ A simple, student-friendly portfolio project that extracts data from typed PDF i
 - [x] Add unit tests in `tests/test_workflow.py` (pause, inspect interrupt, approve ready, require reason to approve held, reject, persistence across graph instances, never auto-approve)
 - [x] Run `pytest`, fix failures, update `PLAN.md`, and commit
 
-### Phase 6: Streamlit UI (Custom Light & Dark Theme) — `[pending]`
-- [ ] Create `.streamlit/config.toml` with custom `[theme.light]` and `[theme.dark]` palettes and readable typography
-- [ ] Create `app.py` using `st.navigation` and `st.Page`
-- [ ] Create `src/ui.py` for shared theme-aware styles, green/red status badges, empty states, and comparison highlights
-- [ ] Create views: `views/dashboard.py`, `views/check_invoice.py` (with required reason box when approving a held invoice), `views/history.py`, `views/accuracy.py`
-- [ ] Add smoke tests for UI helpers and verify Streamlit starts cleanly without errors
-- [ ] Run `pytest`, update `PLAN.md`, and commit
+### Phase 6: Streamlit UI (Custom Light & Dark Theme) — `[done]`
+- [x] Create `.streamlit/config.toml` with custom `[theme.light]` and `[theme.dark]` palettes and readable typography
+- [x] Create `app.py` using `st.navigation` and `st.Page`
+- [x] Create `src/ui.py` for shared theme-aware styles, green/red status badges, empty states, and comparison highlights
+- [x] Create views: `views/dashboard.py`, `views/check_invoice.py` (with required reason box when approving a held invoice), `views/history.py`, `views/accuracy.py`
+- [x] Add smoke tests for UI helpers and verify Streamlit starts cleanly without errors
+- [x] Run `pytest`, update `PLAN.md`, and commit
 
 ### Phase 7: Real-Model Eval Script & Documentation — `[pending]`
 - [ ] Create `scripts/run_eval.py` using a fresh temporary SQLite database and fixed invoice order so duplicate and earlier-billing cases are repeatable; save `data/eval_results.json`
