@@ -43,15 +43,43 @@ class Settings:
         return ""
 
 
-def load_settings() -> Settings:
-    """Read current environment variables into a Settings object."""
-    db_path = Path(os.getenv("DATABASE_PATH", PROJECT_ROOT / "data" / "invoice_checker.db"))
-    cp_path = Path(os.getenv("CHECKPOINT_DB_PATH", PROJECT_ROOT / "data" / "checkpoints.sqlite"))
-    eval_path = Path(os.getenv("EVAL_RESULTS_PATH", PROJECT_ROOT / "data" / "eval_results.json"))
+def _get_streamlit_secret(name: str) -> str:
+    """Safely read a key from Streamlit secrets if running in Streamlit Cloud."""
+    try:
+        import streamlit as st
 
-    # Support either API_KEY or standard provider env vars as fallbacks.
-    api_key = os.getenv("API_KEY", "").strip()
-    model_name = os.getenv("MODEL_NAME", "openai:gpt-4o-mini").strip()
+        if name in st.secrets:
+            return str(st.secrets[name]).strip()
+    except Exception:
+        # Outside Streamlit or when no secrets.toml exists, just ignore.
+        return ""
+    return ""
+
+
+def _get_setting(name: str, default: str = "") -> str:
+    """Read a setting from environment variables (.env) or Streamlit secrets."""
+    value = os.getenv(name, "").strip()
+    if value:
+        return value
+    secret_value = _get_streamlit_secret(name)
+    if secret_value:
+        return secret_value
+    return default
+
+
+def load_settings() -> Settings:
+    """Read current environment variables or Streamlit secrets into Settings."""
+    db_raw = _get_setting("DATABASE_PATH", str(PROJECT_ROOT / "data" / "invoice_checker.db"))
+    cp_raw = _get_setting("CHECKPOINT_DB_PATH", str(PROJECT_ROOT / "data" / "checkpoints.sqlite"))
+    eval_raw = _get_setting("EVAL_RESULTS_PATH", str(PROJECT_ROOT / "data" / "eval_results.json"))
+
+    db_path = Path(db_raw)
+    cp_path = Path(cp_raw)
+    eval_path = Path(eval_raw)
+
+    # Support either API_KEY or standard provider env vars / Streamlit secrets.
+    model_name = _get_setting("MODEL_NAME", "openai:gpt-4o-mini")
+    api_key = _get_setting("API_KEY", "")
 
     if not api_key:
         provider = model_name.split(":", 1)[0].strip().lower() if ":" in model_name else ""
@@ -63,7 +91,7 @@ def load_settings() -> Settings:
         }
         fallback_var = fallback_map.get(provider)
         if fallback_var:
-            api_key = os.getenv(fallback_var, "").strip()
+            api_key = _get_setting(fallback_var, "")
 
     return Settings(
         model_name=model_name,

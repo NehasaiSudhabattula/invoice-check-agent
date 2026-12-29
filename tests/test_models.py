@@ -71,8 +71,26 @@ def test_load_settings_defaults_without_api_key(monkeypatch) -> None:
     monkeypatch.delenv("API_KEY", raising=False)
     monkeypatch.delenv("OPENAI_API_KEY", raising=False)
     monkeypatch.delenv("GOOGLE_API_KEY", raising=False)
+    monkeypatch.delenv("GROQ_API_KEY", raising=False)
     monkeypatch.setenv("MODEL_NAME", "openai:gpt-4o-mini")
     settings = load_settings()
     assert settings.model_name == "openai:gpt-4o-mini"
     assert settings.model_provider == "openai"
     assert settings.has_api_key is False
+
+
+def test_load_settings_reads_from_streamlit_secrets(monkeypatch) -> None:
+    import streamlit as st
+
+    monkeypatch.delenv("MODEL_NAME", raising=False)
+    monkeypatch.delenv("API_KEY", raising=False)
+    monkeypatch.delenv("GROQ_API_KEY", raising=False)
+    monkeypatch.setattr(
+        st,
+        "secrets",
+        {"MODEL_NAME": "groq:openai/gpt-oss-120b", "API_KEY": "fake-secret-for-test"},
+    )
+    settings = load_settings()
+    assert settings.model_name == "groq:openai/gpt-oss-120b"
+    assert settings.api_key == "fake-secret-for-test"
+    assert settings.has_api_key is True
