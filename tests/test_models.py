@@ -2,7 +2,7 @@
 
 from decimal import Decimal
 
-from src.config import load_settings
+from src.config import load_settings, verify_app_password
 from src.models import (
     CheckIssue,
     CheckResult,
@@ -85,12 +85,27 @@ def test_load_settings_reads_from_streamlit_secrets(monkeypatch) -> None:
     monkeypatch.delenv("MODEL_NAME", raising=False)
     monkeypatch.delenv("API_KEY", raising=False)
     monkeypatch.delenv("GROQ_API_KEY", raising=False)
+    monkeypatch.delenv("APP_PASSWORD", raising=False)
     monkeypatch.setattr(
         st,
         "secrets",
-        {"MODEL_NAME": "groq:openai/gpt-oss-120b", "API_KEY": "fake-secret-for-test"},
+        {
+            "MODEL_NAME": "groq:openai/gpt-oss-120b",
+            "API_KEY": "fake-secret-for-test",
+            "APP_PASSWORD": "test-access-password",
+        },
     )
     settings = load_settings()
     assert settings.model_name == "groq:openai/gpt-oss-120b"
     assert settings.api_key == "fake-secret-for-test"
+    assert settings.app_password == "test-access-password"
     assert settings.has_api_key is True
+    assert settings.has_app_password is True
+
+
+def test_verify_app_password_fails_closed_and_matches_exact() -> None:
+    assert verify_app_password("", "") is False
+    assert verify_app_password("anything", "") is False
+    assert verify_app_password("", "correct-pass") is False
+    assert verify_app_password("wrong-pass", "correct-pass") is False
+    assert verify_app_password("correct-pass", "correct-pass") is True

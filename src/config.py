@@ -5,6 +5,7 @@ calls across the app and makes it easy to swap models without editing code.
 """
 
 from dataclasses import dataclass
+import hmac
 from pathlib import Path
 import os
 
@@ -28,12 +29,18 @@ class Settings:
     sample_invoices_dir: Path
     expected_json_path: Path
     eval_results_path: Path
+    app_password: str = ""
 
     @property
     def has_api_key(self) -> bool:
         """Return True when a real-looking API key is configured."""
         key = self.api_key.strip()
         return bool(key) and key != "your-api-key-here"
+
+    @property
+    def has_app_password(self) -> bool:
+        """Return True when an access password is configured."""
+        return bool(self.app_password.strip())
 
     @property
     def model_provider(self) -> str:
@@ -101,4 +108,14 @@ def load_settings() -> Settings:
         sample_invoices_dir=PROJECT_ROOT / "sample_invoices",
         expected_json_path=PROJECT_ROOT / "expected.json",
         eval_results_path=eval_path if eval_path.is_absolute() else PROJECT_ROOT / eval_path,
+        app_password=_get_setting("APP_PASSWORD", ""),
     )
+
+
+def verify_app_password(entered: str, configured: str) -> bool:
+    """Check the access password in constant time. Fails closed if not configured."""
+    expected = (configured or "").strip()
+    candidate = (entered or "").strip()
+    if not expected or not candidate:
+        return False
+    return hmac.compare_digest(candidate, expected)

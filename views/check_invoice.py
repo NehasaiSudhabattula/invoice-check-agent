@@ -5,7 +5,7 @@ from __future__ import annotations
 import pandas as pd
 import streamlit as st
 
-from src.config import load_settings
+from src.config import load_settings, verify_app_password
 from src.db import (
     get_deliveries_for_po,
     get_invoice_by_thread,
@@ -39,9 +39,50 @@ render_page_header(
     "Upload a typed PDF invoice. The LLM extracts fields, Python runs the 3-way match, and you make the final decision.",
 )
 
-# Remember the currently selected pending invoice thread across Streamlit reruns.
+# Remember the currently selected pending invoice thread and unlock state.
 if "active_thread_id" not in st.session_state:
     st.session_state.active_thread_id = None
+if "access_unlocked" not in st.session_state:
+    st.session_state.access_unlocked = False
+
+# Access password panel: visitors can view everything, but must unlock to check/approve/reject.
+with st.container(border=True):
+    if not settings.has_app_password:
+        st.session_state.access_unlocked = False
+        st.warning(
+            "Actions are locked because `APP_PASSWORD` is not configured. "
+            "Set `APP_PASSWORD` in Streamlit secrets (or `.env`) to enable checking, approving, and rejecting. "
+            "You can still view all pages in read-only mode."
+        )
+    elif st.session_state.access_unlocked:
+        lock_l, lock_r = st.columns([4, 1])
+        with lock_l:
+            st.markdown(":green[●] **Unlocked** — you can check, approve, and reject invoices.")
+        with lock_r:
+            if st.button("Lock", icon=":material/lock:", width="stretch"):
+                st.session_state.access_unlocked = False
+                st.rerun()
+    else:
+        st.markdown("**Read-only mode** — enter the access password to check, approve, or reject invoices.")
+        with st.form("unlock_form", clear_on_submit=True):
+            pw_col, btn_col = st.columns([4, 1])
+            with pw_col:
+                entered_pw = st.text_input(
+                    "Access password",
+                    type="password",
+                    label_visibility="collapsed",
+                    placeholder="Enter access password",
+                )
+            with btn_col:
+                unlock_submitted = st.form_submit_button("Unlock", type="primary", width="stretch")
+            if unlock_submitted:
+                if verify_app_password(entered_pw, settings.app_password):
+                    st.session_state.access_unlocked = True
+                    st.rerun()
+                else:
+                    st.error("Incorrect access password.")
+
+actions_allowed = settings.has_app_password and bool(st.session_state.access_unlocked)
 
 upload_col, queue_col = st.columns([1.45, 1])
 
@@ -57,12 +98,14 @@ with upload_col:
             "Run Invoice Check",
             type="primary",
             icon=":material/play_arrow:",
-            disabled=uploaded_file is None,
+            disabled=(uploaded_file is None) or (not actions_allowed),
             width="stretch",
         )
 
         if run_clicked and uploaded_file is not None:
-            if not settings.has_api_key:
+            if not actions_allowed:
+                st.error("Please enter the access password to check an invoice.")
+            elif not settings.has_api_key:
                 st.error(
                     "No API key is configured. Please copy `.env.example` to `.env`, "
                     "add your `MODEL_NAME` and `API_KEY`, and refresh the page."
@@ -259,8 +302,12 @@ with st.container(border=True):
         reason_text = st.text_area(
             reason_label,
             placeholder="e.g., Manager approved vendor price update on Nov 25 email...",
+            disabled=not actions_allowed,
             key=f"reason_{active_tid}",
         )
+
+        if not actions_allowed:
+            st.caption(":material/lock: Enter the access password above to enable **Approve** and **Reject**.")
 
         btn_approve, btn_reject, _spacer = st.columns([1, 1, 2])
         with btn_approve:
@@ -268,10 +315,13 @@ with st.container(border=True):
                 "Approve",
                 type="primary",
                 icon=":material/check_circle:",
+                disabled=not actions_allowed,
                 width="stretch",
                 key=f"approve_{active_tid}",
             ):
-                if is_held and not reason_text.strip():
+                if not actions_allowed:
+                    st.error("Please enter the access password to approve an invoice.")
+                elif is_held and not reason_text.strip():
                     st.error("Please enter a written reason before approving a HELD invoice.")
                 else:
                     try:
@@ -291,18 +341,22 @@ with st.container(border=True):
             if st.button(
                 "Reject",
                 icon=":material/cancel:",
+                disabled=not actions_allowed,
                 width="stretch",
                 key=f"reject_{active_tid}",
             ):
-                try:
-                    submit_human_decision(
-                        thread_id=active_tid,
-                        decision="REJECTED",
-                        reason=reason_text,
-                        db_path=settings.database_path,
-                        checkpoint_db_path=settings.checkpoint_db_path,
-                    )
-                    st.warning("Invoice rejected and logged.")
-                    st.rerun()
-                except ValueError as exc:
-                    st.error(str(exc))
+                if not actions_allowed:
+                    st.error("Please enter the access password to reject an invoice.")
+                else:
+                    try:
+                        submit_human_decision(
+                            thread_id=active_tid,
+                            decision="REJECTED",
+                            reason=reason_text,
+                            db_path=settings.database_path,
+                            checkpoint_db_path=settings.checkpoint_db_path,
+                        )
+                        st.warning("Invoice rejected and logged.")
+                        st.rerun()
+                    except ValueError as exc:
+                        st.error(str(exc))
